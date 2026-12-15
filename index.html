@@ -82,18 +82,18 @@
         <button id="btn-toggle" class="primary" type="button">▶ Phát / Tạm dừng</button>
         <button id="btn-next" type="button">⏭ Bài sau</button>
       </div>
+<audio id="player-audio" controls playsinline preload="none" style="width:100%;margin-top:12px;"></audio>
     </div>
 
     <div id="list" class="list"></div>
   </div>
 
   <script>
-    const audio = new Audio();
-    audio.preload = "metadata";
+    const audio = document.getElementById("player-audio");
 
     let songs = [];
     let current = 0;
-
+```[cite: 8]
     const elTitle = document.getElementById("now-title");
     const elArtist = document.getElementById("now-artist");
     const elList = document.getElementById("list");
@@ -176,7 +176,7 @@
 
       audio.pause();
       audio.src = song.url;
-      audio.load();
+  
       audio.play().catch((e) => console.warn("Lỗi phát:", e));
 
       updateLockScreen(song);
